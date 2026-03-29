@@ -1,0 +1,7 @@
+﻿vehicule_id,marque,modele,immatriculation,ville_affectation,annee,kilometrage,statut,forfait_semaine_eur,forfait_weekend_eur,prochaine_revision,assurance_mensuelle_eur
+VH001,Opel,Corsa,1-ABC-101,Mons,2013,142500,disponible,100,100,2026-05-15,118
+VH002,Opel,Corsa,1-ABC-102,Charleroi,2012,156200,disponible,100,100,2026-04-20,118
+VH003,Opel,Corsa,1-ABC-103,Bruxelles,2014,138900,reserve,100,100,2026-06-10,121
+VH004,Opel,Corsa,1-ABC-104,Mons,2011,167300,maintenance,100,100,2026-04-05,115
+VH005,Opel,Corsa,1-ABC-105,Charleroi,2013,149100,disponible,100,100,2026-05-28,118
+VH006,Opel,Corsa,1-ABC-106,Bruxelles,2015,132400,disponible,100,100,2026-07-12,124

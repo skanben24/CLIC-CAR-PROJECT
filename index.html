@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ClicCar 2026 - Accueil Premium Galerie</title>
+<style>
+:root{
+  --bg:#0b1117; --bg2:#13202c; --card:#172532; --line:rgba(255,255,255,.08);
+  --text:#eef4fb; --muted:#b8c3cf; --green:#8fd63d; --green2:#67bf31; --blue:#6fb6ff;
+  --shadow:0 18px 40px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--text);
+  background:
+    radial-gradient(circle at top right, rgba(111,182,255,.11), transparent 22%),
+    radial-gradient(circle at top left, rgba(143,214,61,.11), transparent 25%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+a{text-decoration:none;color:inherit} img{display:block;max-width:100%}
+.container{width:min(1260px, calc(100% - 30px)); margin:auto}
+.nav{position:sticky; top:0; z-index:30; background:rgba(11,17,23,.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.nav-inner{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 0}
+.brand{display:flex; align-items:center; gap:12px; font-weight:900; letter-spacing:.3px}
+.logo{width:42px; height:42px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(135deg, var(--green), var(--blue)); color:#091015; font-size:22px}
+.links{display:flex; gap:10px; flex-wrap:wrap}
+.links a{padding:10px 12px; border-radius:12px; color:var(--muted); font-size:14px}
+.links a:hover{background:rgba(255,255,255,.04); color:#fff}
+.hero{padding:40px 0 24px}
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:22px; align-items:stretch}
+.card{background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02)); border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow)}
+.hero-copy{padding:38px}
+.eyebrow{color:var(--green); font-weight:800; text-transform:uppercase; letter-spacing:1.4px; font-size:12px; margin-bottom:14px}
+h1{margin:0 0 14px; font-size:clamp(34px,6vw,62px); line-height:1.02; letter-spacing:-1.6px}
+.hero p{margin:0 0 22px; color:var(--muted); font-size:18px; line-height:1.65}
+.actions{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px}
+.btn{display:inline-flex; align-items:center; justify-content:center; padding:14px 20px; border-radius:999px; font-weight:800}
+.btn-primary{background:linear-gradient(180deg, var(--green), var(--green2)); color:#10210c}
+.btn-secondary{background:rgba(255,255,255,.04); border:1px solid var(--line)}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.stat{padding:16px; border-radius:18px; background:rgba(255,255,255,.035); border:1px solid var(--line)}
+.stat strong{display:block; font-size:24px; margin-bottom:6px; color:var(--green)}
+.stat span{font-size:13px; color:var(--muted); line-height:1.45}
+.hero-collage{min-height:560px; overflow:hidden; padding:14px; display:grid; grid-template-columns:1.05fr .95fr; gap:14px}
+.hero-collage .big,.hero-collage .stack,.hero-collage .mini-grid{min-height:0}
+.hero-collage .big,.hero-collage .stack .item,.hero-collage .mini-grid .item{border-radius:22px; overflow:hidden; border:1px solid var(--line)}
+.hero-collage .big img,.hero-collage .stack img,.hero-collage .mini-grid img{width:100%; height:100%; object-fit:cover}
+.hero-collage .stack{display:grid; grid-template-rows:1fr 1fr; gap:14px}
+.hero-collage .mini-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.section{padding:22px 0 58px}
+.section-title{display:flex; justify-content:space-between; align-items:end; gap:18px; margin-bottom:22px}
+.section-title h2{margin:0; font-size:clamp(26px,4vw,40px); letter-spacing:-1px}
+.section-title p{margin:0; color:var(--muted); max-width:760px; line-height:1.65}
+.gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.gallery-card{overflow:hidden; border-radius:24px; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow)}
+.gallery-card img{width:100%; height:280px; object-fit:cover}
+.gallery-card .caption{padding:18px}
+.gallery-card h3{margin:0 0 8px; font-size:20px}
+.gallery-card p{margin:0; color:var(--muted); line-height:1.6; font-size:14px}
+.split{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.panel{padding:28px}
+.panel p{color:var(--muted); line-height:1.7}
+.list{display:grid; gap:10px; margin-top:18px}
+.list div{padding:13px 14px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid var(--line); color:var(--muted)}
+.list b{color:#fff}
+.process{display:grid; grid-template-columns:repeat(5,1fr); gap:16px}
+.step{padding:22px; border-radius:22px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02)); box-shadow:var(--shadow)}
+.step .num{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(180deg, var(--green), var(--green2)); color:#10210c; font-weight:900; margin-bottom:14px}
+.step h3{margin:0 0 8px; font-size:18px}
+.step p{margin:0; color:var(--muted); font-size:14px; line-height:1.6}
+.banner{padding:34px; border-radius:28px; border:1px solid var(--line); background:linear-gradient(135deg, rgba(143,214,61,.15), rgba(255,255,255,.02)), linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02)); box-shadow:var(--shadow)}
+.banner h2{margin:0 0 12px; font-size:clamp(28px,4vw,44px); letter-spacing:-1px}
+.banner p{margin:0; color:var(--muted); line-height:1.7}
+footer{padding:28px 0 48px; color:var(--muted); font-size:14px}
+@media(max-width:1100px){
+  .hero-grid,.split{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .process{grid-template-columns:1fr 1fr}
+  .hero-collage{min-height:460px}
+}
+@media(max-width:760px){
+  .links{display:none}
+  .stats,.gallery,.process{grid-template-columns:1fr}
+  .hero-copy,.panel{padding:24px}
+  .hero-collage{grid-template-columns:1fr; min-height:auto}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="brand"><div class="logo">C</div><span>CLICCAR <span style="color:var(--green)">2026</span></span></div>
+    <div class="links">
+      <a href="#concept">Concept</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#processus">Processus</a>
+      <a href="membres.html">Membres</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="card hero-copy">
+      <div class="eyebrow">Location participative & expérience membre</div>
+      <h1>ClicCar donne envie de réserver dès l’accueil.</h1>
+      <p>
+        Cette version de l’accueil utilise l’ensemble des visuels JPEG pour montrer
+        la flotte, l’expérience à bord, la réservation, la présence locale et la
+        dimension covoiturage du concept.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="membres.html">Voir l’espace membres</a>
+        <a class="btn btn-secondary" href="admin.html">Voir l’admin</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>100€</strong><span>Forfait semaine du lundi 14h au vendredi midi.</span></div>
+        <div class="stat"><strong>100€</strong><span>Forfait week-end du vendredi 14h au lundi midi.</span></div>
+        <div class="stat"><strong>6 visuels</strong><span>Accueil enrichi avec toute la galerie ClicCar.</span></div>
+      </div>
+    </div>
+
+    <div class="card hero-collage">
+      <div class="big"><img src="image1.jpg" alt="Flotte ClicCar"></div>
+      <div class="stack">
+        <div class="item"><img src="image2.jpg" alt="Intérieur ClicCar"></div>
+        <div class="mini-grid">
+          <div class="item"><img src="image3.jpg" alt="Remise des clés ClicCar"></div>
+          <div class="item"><img src="image4.jpg" alt="Présence locale ClicCar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="concept">
+  <div class="container split">
+    <div class="card panel">
+      <h2 style="margin:0 0 12px;font-size:36px;letter-spacing:-1px;">Un concept visuel, simple et mémorable</h2>
+      <p>
+        L’accueil doit immédiatement montrer que ClicCar n’est pas une simple location
+        automobile. Les images servent à raconter une histoire complète : véhicules,
+        membres, réservation, villes, partenaires et impact écologique.
+      </p>
+      <div class="list">
+        <div><b>Flotte :</b> une identité visuelle claire sur les véhicules.</div>
+        <div><b>Expérience :</b> un intérieur cohérent et une remise des clés rassurante.</div>
+        <div><b>Territoire :</b> une présence sur plusieurs villes pour crédibiliser le projet.</div>
+        <div><b>Offre :</b> une tarification fixe et lisible dès l’arrivée sur le site.</div>
+      </div>
+    </div>
+    <div class="card panel" style="overflow:hidden; padding:0;">
+      <img src="image5.jpg" alt="Offre ClicCar" style="width:100%;height:100%;object-fit:cover;min-height:420px;">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="galerie">
+  <div class="container">
+    <div class="section-title">
+      <h2>Toutes les photos mises en avant</h2>
+      <p>Chaque visuel a sa place dans l’accueil pour renforcer le côté marketing, clarifier le concept et créer une impression plus professionnelle.</p>
+    </div>
+
+    <div class="gallery">
+      <article class="gallery-card">
+        <img src="image1.jpg" alt="Véhicule ClicCar">
+        <div class="caption">
+          <h3>Le parc automobile</h3>
+          <p>Le marquage des véhicules rend la flotte identifiable et renforce immédiatement la marque.</p>
+        </div>
+      </article>
+      <article class="gallery-card">
+        <img src="image2.jpg" alt="Intérieur ClicCar">
+        <div class="caption">
+          <h3>L’expérience à bord</h3>
+          <p>Les éléments visuels dans l’habitacle donnent une vraie cohérence à l’univers ClicCar.</p>
+        </div>
+      </article>
+      <article class="gallery-card">
+        <img src="image3.jpg" alt="Client ClicCar">
+        <div class="caption">
+          <h3>La remise du véhicule</h3>
+          <p>Le processus de récupération doit paraître simple, humain et rassurant pour le membre.</p>
+        </div>
+      </article>
+      <article class="gallery-card">
+        <img src="image4.jpg" alt="Villes ClicCar">
+        <div class="caption">
+          <h3>Les villes d’implantation</h3>
+          <p>Mons, Charleroi et Bruxelles structurent la présence locale et la lisibilité du projet.</p>
+        </div>
+      </article>
+      <article class="gallery-card">
+        <img src="image5.jpg" alt="Tarifs ClicCar">
+        <div class="caption">
+          <h3>L’offre tarifaire</h3>
+          <p>Le tarif fixe doit être visible très tôt pour simplifier la compréhension et encourager l’essai.</p>
+        </div>
+      </article>
+      <article class="gallery-card">
+        <img src="image6.jpg" alt="Partenariat ClicCar">
+        <div class="caption">
+          <h3>La dimension covoiturage</h3>
+          <p>Le concept prend plus de valeur quand il est relié à une logique de trajets partagés et de partenaires.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="processus">
+  <div class="container">
+    <div class="section-title">
+      <h2>Le parcours membre</h2>
+      <p>Une lecture claire, avec numéros verts, pour expliquer la valeur du concept et guider le futur adhérent.</p>
+    </div>
+
+    <div class="process">
+      <div class="step"><div class="num">1</div><h3>Adhérez à notre concept</h3><p>Rejoignez une mobilité plus simple, locale et plus responsable.</p></div>
+      <div class="step"><div class="num">2</div><h3>Louez nos véhicules</h3><p>Accédez aux véhicules disponibles depuis la plate-forme ClicCar.</p></div>
+      <div class="step"><div class="num">3</div><h3>Partagez vos trajets</h3><p>Optimisez vos déplacements avec la communauté et les partenaires de covoiturage.</p></div>
+      <div class="step"><div class="num">4</div><h3>Gagnez des points écologiques</h3><p>Chaque effort partagé peut valoriser l’engagement des membres.</p></div>
+      <div class="step"><div class="num">5</div><h3>Réduisez l’impact transport</h3><p>Le modèle vise une mobilité plus utile et moins impactante pour l’environnement.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="banner">
+      <h2>Accueil V2 prêt pour test PC</h2>
+      <p>
+        Place ce fichier dans le même dossier que <b>image1.jpg</b> à <b>image6.jpg</b>,
+        puis ouvre-le sur PC avec Chrome, Edge ou Firefox. Cette version utilise bien
+        l’ensemble des photos dans la page d’accueil.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">ClicCar 2026 — Accueil V2 galerie complète.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClicCar – Plateforme membres</title>
+<style>
+:root{
+  --bg:#0d1218; --bg2:#121924; --card:#1a2330; --card2:#202b39; --text:#eef4fb;
+  --muted:#aeb9c7; --green:#68dc73; --green2:#93f59a; --blue:#59a9ff; --orange:#ffb557;
+  --red:#ff7272; --line:#324152; --shadow:0 18px 40px rgba(0,0,0,.28); --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text); font-family:Inter,Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(89,169,255,.10), transparent 25%),
+    radial-gradient(circle at top left, rgba(104,220,115,.08), transparent 28%),
+    linear-gradient(180deg,#0c1117 0%, #101722 100%);
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1240px, calc(100% - 32px)); margin:auto}
+.nav{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(10px);
+  background:rgba(10,14,20,.86); border-bottom:1px solid rgba(255,255,255,.07)
+}
+.nav-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+.brand{display:flex; align-items:center; gap:12px; font-weight:900; letter-spacing:.2px}
+.logo{
+  width:44px; height:44px; border-radius:14px; display:grid; place-items:center;
+  background:linear-gradient(135deg,var(--green),var(--blue)); color:#0c1117; font-size:22px;
+  box-shadow:var(--shadow)
+}
+.brand em{font-style:normal; color:var(--green2)}
+.links{display:flex; flex-wrap:wrap; gap:8px}
+.links a{padding:10px 12px; border-radius:12px; color:var(--muted); font-size:14px}
+.links a:hover{background:rgba(255,255,255,.05); color:#fff}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:12px 16px; border-radius:14px; font-weight:800; border:1px solid transparent;
+  cursor:pointer; transition:.18s transform,.18s opacity,.18s background;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--green),var(--green2)); color:#0d1218}
+.btn-secondary{background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.08)}
+.btn-admin{background:rgba(89,169,255,.12); border-color:rgba(89,169,255,.22); color:#d8ebff}
+.hero{padding:60px 0 34px}
+.hero-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:26px; align-items:center}
+.badge{
+  display:inline-flex; padding:8px 14px; border-radius:999px; font-size:12px; font-weight:800;
+  color:#baf5bf; background:rgba(104,220,115,.10); border:1px solid rgba(104,220,115,.20)
+}
+h1{margin:16px 0 14px; font-size:clamp(34px,6vw,62px); line-height:1.02; letter-spacing:-1.2px}
+h2{margin:0; font-size:30px}
+h3{margin:12px 0 8px}
+.lead{color:var(--muted); font-size:18px; line-height:1.65}
+.panel,.card{
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); box-shadow:var(--shadow)
+}
+.panel{padding:24px}
+.card{padding:20px}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.stat{
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07);
+  border-radius:18px; padding:16px
+}
+.stat .v{font-size:30px; font-weight:900}
+.stat .k{font-size:13px; color:var(--muted); margin-top:4px}
+.hero-visual{
+  height:220px; margin-top:18px; border-radius:22px; overflow:hidden;
+  border:1px solid rgba(255,255,255,.07);
+  background:
+    linear-gradient(135deg, rgba(89,169,255,.18), rgba(104,220,115,.15)),
+    linear-gradient(180deg,#1b2430,#121923);
+  position:relative;
+}
+.tower{position:absolute; bottom:60px; width:48px; background:rgba(255,255,255,.09); border-radius:10px 10px 0 0}
+.t1{left:9%; height:110px}.t2{left:19%; height:145px}.t3{left:31%; height:90px}.t4{left:68%; height:125px}.t5{left:80%; height:105px}
+.road{position:absolute; inset:auto 0 0 0; height:60px; background:rgba(0,0,0,.16); border-top:1px solid rgba(255,255,255,.05)}
+.hero-car{
+  position:absolute; left:50%; bottom:28px; transform:translateX(-50%);
+  width:300px; height:98px; border-radius:54px 62px 20px 20px; background:linear-gradient(180deg,#ff8989,#d63333);
+  box-shadow:0 18px 32px rgba(0,0,0,.25)
+}
+.hero-car:before,.hero-car:after,.car:before,.car:after{
+  content:""; position:absolute; bottom:-14px; width:34px; height:34px; border-radius:50%;
+  background:#11161d; border:7px solid #5f6976
+}
+.hero-car:before{left:28px}.hero-car:after{right:28px}
+section{padding:28px 0}
+.section-head{display:flex; justify-content:space-between; align-items:end; gap:18px; margin-bottom:18px}
+.section-head p{max-width:780px; margin:0; color:var(--muted); line-height:1.6}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+.mini-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+.step-n{
+  width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+  background:linear-gradient(135deg,var(--green),var(--blue)); color:#0d1218; font-weight:900
+}
+.tag{
+  display:inline-flex; padding:7px 12px; border-radius:999px; font-size:12px; font-weight:800;
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08)
+}
+.muted{color:var(--muted)}
+ul.clean{padding-left:18px; margin:10px 0 0}
+ul.clean li{margin:8px 0; color:var(--muted)}
+.vehicle-top{
+  height:168px; border-radius:18px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:flex-end;
+  padding:16px; border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(135deg, rgba(89,169,255,.15), rgba(104,220,115,.12)), linear-gradient(180deg,#1d2733,#141b24)
+}
+.car{
+  width:72%; height:80px; border-radius:42px 52px 18px 18px; position:relative;
+  background:linear-gradient(180deg,#f4f8fb,#d4dee9); box-shadow:0 15px 26px rgba(0,0,0,.23)
+}
+.car.red{background:linear-gradient(180deg,#ff8d8d,#d73535)}
+.car.blue{background:linear-gradient(180deg,#b8d6ff,#477fe2)}
+.car:before{left:18px}.car:after{right:18px}
+.meta{display:flex; justify-content:space-between; gap:10px; margin-top:14px; color:var(--muted); font-size:14px}
+.status,.slot{
+  display:inline-flex; min-width:106px; justify-content:center; padding:8px 10px; border-radius:999px;
+  font-size:12px; font-weight:800; border:1px solid
+}
+.available{background:rgba(104,220,115,.12); color:#b7f5bd; border-color:rgba(104,220,115,.22)}
+.pending{background:rgba(255,181,87,.12); color:#ffd99d; border-color:rgba(255,181,87,.22)}
+.booked{background:rgba(255,114,114,.12); color:#ffb2b2; border-color:rgba(255,114,114,.22)}
+.planner{
+  overflow:auto; border-radius:20px; border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg,#141c25,#10171f); box-shadow:var(--shadow)
+}
+table{border-collapse:collapse; width:100%; min-width:1040px}
+th,td{padding:14px 12px; border-bottom:1px solid rgba(255,255,255,.06); text-align:center}
+th{background:#1a2430; position:sticky; top:0}
+td:first-child,th:first-child{position:sticky; left:0; text-align:left; background:#18212b}
+.tabs{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px}
+.tab{
+  padding:11px 14px; border-radius:12px; font-weight:800; cursor:pointer;
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); color:var(--muted)
+}
+.tab.active{background:rgba(104,220,115,.12); color:#fff; border-color:rgba(104,220,115,.22)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.mini{
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07);
+  border-radius:18px; padding:16px
+}
+.mini .k{font-size:13px; color:var(--muted)}
+.mini .n{font-size:28px; font-weight:900; margin-top:5px}
+.bar{height:12px; background:rgba(255,255,255,.06); border-radius:999px; margin-top:10px; overflow:hidden}
+.bar span{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--green),var(--blue))}
+.list{display:grid; gap:12px; margin-top:16px}
+.item{
+  display:grid; grid-template-columns:132px 1fr; gap:14px; padding:16px;
+  border-radius:18px; border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.03)
+}
+.boxdate{
+  padding:10px 12px; border-radius:14px; text-align:center; font-weight:900;
+  color:#d4e9ff; background:rgba(89,169,255,.10); border:1px solid rgba(89,169,255,.22)
+}
+.cta{
+  display:flex; justify-content:space-between; align-items:center; gap:18px; padding:26px;
+  border-radius:28px; border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow);
+  background:linear-gradient(135deg, rgba(104,220,115,.16), rgba(89,169,255,.12))
+}
+footer{padding:40px 0 60px; color:var(--muted)}
+@media (max-width:1024px){
+  .hero-grid,.grid-3,.grid-2,.mini-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav-inner,.section-head,.cta{flex-direction:column; align-items:flex-start}
+  .links{display:none}
+  .hero-grid,.grid-3,.grid-2,.mini-grid{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="brand"><div class="logo">C</div><span>Clic<em>Car</em></span></div>
+    <div class="links"><a href="index.html">Accueil</a>
+      <a href="#concept">Concept</a>
+      <a href="#membre">Devenir membre</a>
+      <a href="#vehicules">Véhicules</a>
+      <a href="#planning">Planning</a>
+      <a href="#espace">Espace membre</a>
+      <a href="#eco">ClicCar Eco</a>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap">
+      <a class="btn btn-secondary" href="#membre">S'inscrire</a>
+      <a class="btn btn-primary" href="#planning">Réserver</a>
+      <a class="btn btn-admin" href="cliccar_admin_v2.html">Espace admin</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">Location simple • économique • écologique</span>
+      <h1>La plateforme membres pour louer une voiture à la semaine ou au week-end, avec bonus kilométriques.</h1>
+      <p class="lead"><strong>ClicCar</strong> propose une nouvelle manière de louer des citadines d’occasion très bien entretenues à Charleroi, Mons et Bruxelles. Les membres profitent d’un prix clair, d’un planning en ligne, d’un espace personnel et d’un programme Eco pour transformer leurs trajets partagés en avantages concrets.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px">
+        <a class="btn btn-primary" href="#planning">Voir les disponibilités</a>
+        <a class="btn btn-secondary" href="#membre">Comprendre l’adhésion</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><div class="v">100€</div><div class="k">week-end ou semaine</div></div>
+        <div class="stat"><div class="v">3</div><div class="k">villes au lancement</div></div>
+        <div class="stat"><div class="v">3 → 10</div><div class="k">voitures prévues</div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="tower t1"></div><div class="tower t2"></div><div class="tower t3"></div><div class="tower t4"></div><div class="tower t5"></div>
+        <div class="hero-car"></div>
+        <div class="road"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="concept">
+  <div class="container">
+    <div class="section-head">
+      <h2>Le concept en 3 étapes</h2>
+      <p>Une structure claire pour expliquer la valeur du service : adhésion, réservation, récompense.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="step-n">1</div>
+        <h3>Je deviens membre</h3>
+        <p class="muted">Le client crée son profil, consulte les règles du service et débloque l’accès à l’offre membres.</p>
+        <ul class="clean">
+          <li>Compte personnel</li>
+          <li>Choix de la ville de retrait</li>
+          <li>Accès au planning et à l’historique</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="step-n">2</div>
+        <h3>Je choisis mon véhicule</h3>
+        <p class="muted">Le membre filtre les voitures selon la ville, le créneau et le type de location.</p>
+        <ul class="clean">
+          <li>Opel Corsa, Peugeot 208, Clio</li>
+          <li>Vue des disponibilités</li>
+          <li>Demande de réservation en ligne</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="step-n">3</div>
+        <h3>Je gagne des avantages</h3>
+        <p class="muted">Les trajets partagés et l’activité du membre alimentent le programme ClicCar Eco.</p>
+        <ul class="clean">
+          <li>Eco points cumulés</li>
+          <li>Km bonus futurs</li>
+          <li>Fidélité responsable</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="membre">
+  <div class="container">
+    <div class="section-head">
+      <h2>Devenir membre</h2>
+      <p>Une page d’information dédiée à l’adhésion, pour que le visiteur comprenne immédiatement l’intérêt du service.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">Adhésion</span>
+        <h3>Pourquoi s’inscrire ?</h3>
+        <ul class="clean">
+          <li>Accès aux tarifs membres</li>
+          <li>Réservation centralisée sur une seule plateforme</li>
+          <li>Suivi des réservations, commandes et factures</li>
+          <li>Accès au programme ClicCar Eco et aux bonus km</li>
+          <li>Historique complet et avantages fidélité</li>
+        </ul>
+        <div style="margin-top:18px"><a class="btn btn-primary" href="#planning">Commencer l’inscription</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">Informations à renseigner</span>
+        <h3>Structure du formulaire</h3>
+        <div class="mini-grid" style="grid-template-columns:1fr 1fr; margin-top:12px">
+          <div class="mini"><div class="k">Identité</div><div class="n" style="font-size:21px">Nom / prénom</div></div>
+          <div class="mini"><div class="k">Contact</div><div class="n" style="font-size:21px">Email / mobile</div></div>
+          <div class="mini"><div class="k">Permis</div><div class="n" style="font-size:21px">Validation</div></div>
+          <div class="mini"><div class="k">Ville</div><div class="n" style="font-size:21px">Retrait préféré</div></div>
+        </div>
+        <p class="muted" style="margin-top:14px">Cette version prépare une évolution vers validation documentaire, paiement en ligne et signature numérique.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vehicules">
+  <div class="container">
+    <div class="section-head">
+      <h2>Sélection des véhicules</h2>
+      <p>Une galerie claire pour visualiser rapidement les voitures disponibles et accéder à la réservation.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="vehicle-top">
+          <div><strong>Charleroi</strong><div class="muted">Opel Corsa</div></div>
+          <div class="car"></div>
+        </div>
+        <h3>Opel Corsa</h3>
+        <p class="muted">Citadine fiable pour usage urbain, week-end et petites distances régionales.</p>
+        <div class="meta"><span>100€ week-end</span><span class="status available">Disponible</span></div>
+        <div style="margin-top:14px"><a class="btn btn-secondary" href="#planning">Voir le créneau</a></div>
+      </div>
+      <div class="card">
+        <div class="vehicle-top">
+          <div><strong>Mons</strong><div class="muted">Peugeot 208</div></div>
+          <div class="car red"></div>
+        </div>
+        <h3>Peugeot 208</h3>
+        <p class="muted">Compacte polyvalente, faible consommation, adaptée aux besoins semaine.</p>
+        <div class="meta"><span>100€ semaine</span><span class="status pending">Demande en attente</span></div>
+        <div style="margin-top:14px"><a class="btn btn-secondary" href="#planning">Voir le créneau</a></div>
+      </div>
+      <div class="card">
+        <div class="vehicle-top">
+          <div><strong>Bruxelles</strong><div class="muted">Renault Clio</div></div>
+          <div class="car blue"></div>
+        </div>
+        <h3>Renault Clio</h3>
+        <p class="muted">Bon compromis coût / confort pour trajets mixtes et location week-end.</p>
+        <div class="meta"><span>100€ week-end</span><span class="status booked">Réservée</span></div>
+        <div style="margin-top:14px"><a class="btn btn-secondary" href="#planning">Voir le créneau</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="planning">
+  <div class="container">
+    <div class="section-head">
+      <h2>Planning des véhicules</h2>
+      <p>Le cœur de la plateforme : consultation des créneaux, lecture rapide du statut et demande de réservation.</p>
+    </div>
+    <div class="planner">
+      <table>
+        <thead>
+          <tr>
+            <th>Véhicule</th>
+            <th>Ven 03 → Lun 06</th>
+            <th>Lun 06 → Ven 10</th>
+            <th>Ven 10 → Lun 13</th>
+            <th>Lun 13 → Ven 17</th>
+            <th>Ven 17 → Lun 20</th>
+            <th>Lun 20 → Ven 24</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Opel Corsa – Charleroi</strong></td>
+            <td><span class="slot available">Libre</span></td>
+            <td><span class="slot available">Libre</span></td>
+            <td><span class="slot pending">Demande</span></td>
+            <td><span class="slot available">Libre</span></td>
+            <td><span class="slot booked">Réservé</span></td>
+            <td><span class="slot available">Libre</span></td>
+          </tr>
+          <tr>
+            <td><strong>Peugeot 208 – Mons</strong></td>
+            <td><span class="slot booked">Réservé</span></td>
+            <td><span class="slot available">Libre</span></td>
+            <td><span class="slot available">Libre</span></td>
+            <td><span class="slot pending">Demande</span></td>
+            <td><span class="slot available">Libre</span></td>
+            <td><span class="slot available">Libre</span></td>
+          </tr>
+          <tr>
+            <td><strong>Renault Clio – Bruxelles</strong></td>
+            <td><span class="slot available">Libre</span></td>
+            <td><span class="slot booked">Réservé</span></td>
+            <td><span class="slot booked">Réservé</span></td>
+            <td><span class="slot available">Libre</span></td>
+            <td><span class="slot available">Libre</span></td>
+            <td><span class="slot pending">Demande</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px">
+      <a class="btn btn-primary" href="#espace">Voir l’espace membre</a>
+      <a class="btn btn-admin" href="cliccar_admin_v2.html">Ouvrir l’admin séparé</a>
+    </div>
+  </div>
+</section>
+
+<section id="espace">
+  <div class="container">
+    <div class="section-head">
+      <h2>Espace membre</h2>
+      <p>Une zone privée pensée pour que le membre retrouve toutes ses informations sans confusion : réservations, commandes, factures et programme Eco.</p>
+    </div>
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="t1">Mes réservations</button>
+        <button class="tab" data-tab="t2">Commandes & factures</button>
+        <button class="tab" data-tab="t3">Eco points</button>
+        <button class="tab" data-tab="t4">Avantages km</button>
+      </div>
+
+      <div id="t1" class="tab-content active">
+        <div class="mini-grid">
+          <div class="mini"><div class="k">Réservations actives</div><div class="n">2</div></div>
+          <div class="mini"><div class="k">Prochain retrait</div><div class="n" style="font-size:20px">Vendredi 18:00</div></div>
+          <div class="mini"><div class="k">Ville</div><div class="n" style="font-size:20px">Charleroi</div></div>
+          <div class="mini"><div class="k">Km inclus</div><div class="n" style="font-size:20px">300 km</div></div>
+        </div>
+        <div class="list">
+          <div class="item"><div class="boxdate">04 Avril</div><div><strong>Opel Corsa – Week-end</strong><div class="muted">Confirmée • Retrait Charleroi • Retour lundi matin</div></div></div>
+          <div class="item"><div class="boxdate">14 Avril</div><div><strong>Peugeot 208 – Semaine</strong><div class="muted">En attente de validation • Mons • demande transmise</div></div></div>
+        </div>
+      </div>
+
+      <div id="t2" class="tab-content">
+        <div class="mini-grid">
+          <div class="mini"><div class="k">Commandes</div><div class="n">5</div></div>
+          <div class="mini"><div class="k">Factures payées</div><div class="n">4</div></div>
+          <div class="mini"><div class="k">Montant cumulé</div><div class="n" style="font-size:22px">480€</div></div>
+          <div class="mini"><div class="k">Reste dû</div><div class="n" style="font-size:22px">100€</div></div>
+        </div>
+        <p class="muted" style="margin-top:16px">La prochaine phase pourra intégrer téléchargement PDF, paiement sécurisé et historique détaillé des transactions.</p>
+      </div>
+
+      <div id="t3" class="tab-content">
+        <div class="grid-2">
+          <div class="mini">
+            <div class="k">Eco points cumulés</div>
+            <div class="n">1 250</div>
+            <div class="bar"><span style="width:72%"></span></div>
+            <div class="muted" style="margin-top:8px; font-size:13px">Niveau fidélité : Argent</div>
+          </div>
+          <div class="mini">
+            <div class="k">Conversion actuelle</div>
+            <div class="n" style="font-size:22px">+250 km bonus</div>
+            <div class="muted" style="margin-top:8px; font-size:13px">Selon la règle de conversion choisie</div>
+          </div>
+        </div>
+        <div class="list">
+          <div class="item"><div class="boxdate">Trajet 1</div><div><strong>Mons → Bruxelles</strong><div class="muted">+400 Eco points crédités</div></div></div>
+          <div class="item"><div class="boxdate">Trajet 2</div><div><strong>Charleroi → Mons</strong><div class="muted">+300 Eco points crédités</div></div></div>
+        </div>
+      </div>
+
+      <div id="t4" class="tab-content">
+        <div class="mini-grid">
+          <div class="mini"><div class="k">Km inclus standard</div><div class="n" style="font-size:22px">300 km</div></div>
+          <div class="mini"><div class="k">Km bonus disponibles</div><div class="n" style="font-size:22px">100 km</div></div>
+          <div class="mini"><div class="k">Total utilisable</div><div class="n" style="font-size:22px">400 km</div></div>
+          <div class="mini"><div class="k">Conversion récente</div><div class="n" style="font-size:22px">Eco → km</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="eco">
+  <div class="container">
+    <div class="section-head">
+      <h2>Programme ClicCar Eco</h2>
+      <p>La promesse écologique et économique du concept, expliquée de façon simple et visuelle.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Écologie</span><h3>Récompenser les trajets partagés</h3><p class="muted">Moins de trajets vides, plus de mobilité partagée et une logique plus responsable.</p></div>
+      <div class="card"><span class="tag">Économie</span><h3>Alléger le coût réel de la location</h3><p class="muted">Les bonus kilométriques rendent l’offre encore plus compétitive pour les membres actifs.</p></div>
+      <div class="card"><span class="tag">Fidélité</span><h3>Créer une vraie communauté ClicCar</h3><p class="muted">Le système de points transforme le simple usage en relation durable avec la plateforme.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <div>
+        <h2 style="margin:0 0 8px">Version complète site membre + admin séparé</h2>
+        <div class="muted">Le site public et membre reste clair pour l’utilisateur, tandis que la gestion opérationnelle est déplacée sur une page dédiée.</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap">
+        <a class="btn btn-primary" href="#planning">Tester la réservation</a>
+        <a class="btn btn-admin" href="cliccar_admin_v2.html">Ouvrir l’admin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <strong>ClicCar</strong> — Prototype premium complet du site membres<br>
+    <span style="font-size:13px">Version pensée pour évoluer ensuite vers une vraie plateforme connectée à une base de données, authentification et paiement en ligne.</span>
+  </div>
+</footer>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const contents=document.querySelectorAll('.tab-content');
+tabs.forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    tabs.forEach(t=>t.classList.remove('active'));
+    contents.forEach(c=>c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

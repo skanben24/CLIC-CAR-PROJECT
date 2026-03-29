@@ -1,0 +1,13 @@
+﻿mois,vehicules,creneaux_potentiels,taux_occupation,creneaux_vendus_estimes,chiffre_affaires_estime_eur,assurances_eur,entretien_eur,nettoyage_eur,marketing_admin_eur,charges_totales_eur,resultat_estime_eur
+Janvier,6,48,0.42,20,2000,714,330,560,260,1864,136
+Février,6,48,0.46,22,2200,714,330,616,260,1920,280
+Mars,6,48,0.5,24,2400,714,330,672,260,1976,424
+Avril,6,48,0.55,26,2600,714,350,728,210,2002,598
+Mai,6,48,0.6,29,2900,714,330,812,210,2066,834
+Juin,6,48,0.64,31,3100,714,330,868,210,2122,978
+Juillet,6,48,0.68,33,3300,714,350,924,210,2198,1102
+Août,6,48,0.66,32,3200,714,330,896,210,2150,1050
+Septembre,6,48,0.58,28,2800,714,330,784,210,2038,762
+Octobre,6,48,0.54,26,2600,714,350,728,210,2002,598
+Novembre,6,48,0.49,24,2400,714,330,672,210,1926,474
+Décembre,6,48,0.57,27,2700,714,330,756,210,2010,690

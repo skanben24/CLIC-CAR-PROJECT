@@ -1,0 +1,7 @@
+﻿client_id,nom,prenom,ville,email,telephone,date_adhesion,statut,points_ecologiques,commentaire
+CL001,Dupont,Nicolas,Mons,nicolas.dupont@exemple.be,+32 470 10 11 12,2026-01-08,actif,120,Week-end régulier
+CL002,Martin,Sarah,Charleroi,sarah.martin@exemple.be,+32 470 20 21 22,2026-01-10,actif,85,Covoiturage fréquent
+CL003,Benali,Yassine,Bruxelles,yassine.benali@exemple.be,+32 470 30 31 32,2026-01-13,actif,60,Utilisation semaine
+CL004,Leroy,Camille,Mons,camille.leroy@exemple.be,+32 470 40 41 42,2026-02-02,actif,140,Très bon taux de partage
+CL005,Bernard,Julie,Charleroi,julie.bernard@exemple.be,+32 470 50 51 52,2026-02-10,en_attente,15,Dossier en validation
+CL006,Rossi,Matteo,Bruxelles,matteo.rossi@exemple.be,+32 470 60 61 62,2026-02-15,actif,45,Nouveau membre
